@@ -48,12 +48,12 @@ Reveal-on-scroll and the lakefront "waterline" indicator run globally in `compon
 re-initialised on every route change.
 
 ## Leads & analytics (parity with the original)
-- Forms POST to the Clove CRM (`lib/lead.js`), with a pre-filled-email fallback on failure.
+- Forms POST to `/api/lead` (`lib/lead.js` → `functions/api/lead.js`), which sends the enquiry to the Makuta CRM;
+  a pre-filled-email fallback opens on failure.
 - GA4 (`G-LG2FQH38BR`) and Meta Pixel (`29987720737478821`) load in `app/layout.jsx`.
 
-### Security note (unchanged from the original)
-The CRM API key is still in client-side JS (`lib/lead.js`), exactly as in the original static site —
-it can only *create* leads. The proper fix is a serverless proxy that holds the key as a secret.
-You can override the endpoint/key at build time with `NEXT_PUBLIC_LEAD_ENDPOINT` / `NEXT_PUBLIC_LEAD_API_KEY`,
-but those remain client-visible; a real fix needs a server function (which static export does not run).
+### Security note
+No secret is in client-side JS: the browser posts to the same-origin `/api/lead` Pages Function
+(`functions/api/lead.js`), which holds the CRM's secret (`MAKUTA_CRM_WEBHOOK_SECRET`, see DEPLOY.md).
+`NEXT_PUBLIC_LEAD_ENDPOINT` can override the endpoint at build time (it is client-visible).
 Content-Security-Policy is best set via `public/_headers` on the host rather than a meta tag.

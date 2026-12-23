@@ -32,8 +32,8 @@ Static Next.js export (`output: 'export'` → `out/`). Hosted on **Cloudflare Pa
 ## Environment variables (Pages → Settings → Environment variables)
 | Name | Value | Notes |
 |---|---|---|
-| `CLOVE_API_KEY` | _the Clove tpi website key_ | **Encrypted.** Required — the lead form posts to the same-origin `/api/lead` Pages Function (`functions/api/lead.js`), which attaches this key server-side. The key is no longer in client JS. |
-| `CLOVE_LEAD_ENDPOINT` | _(optional)_ | Override the upstream Clove URL; defaults to the production endpoint. |
+| `MAKUTA_CRM_WEBHOOK_SECRET` | _the CRM's `WEBSITE_WEBHOOK_SECRET`_ | **Encrypted.** Required — the lead form posts to the same-origin `/api/lead` Pages Function (`functions/api/lead.js`), which sends the enquiry to the Makuta CRM with this secret. Never in client JS. |
+| `MAKUTA_CRM_WEBHOOK_URL` | _(optional)_ | Override the CRM URL; defaults to `https://crm.makutadevelopers.com/api/webhooks/website`. |
 | `WA_PROJECT_ID` | _api-wa.co project id_ | Required for the brochure/price WhatsApp template. See `WHATSAPP_TEMPLATES.md`. |
 | `WA_API_PWD` | _api-wa.co project API password_ | **Encrypted.** Required for the brochure/price WhatsApp template. |
 | `WA_TPL_BROCHURE` / `WA_TPL_PRICE` | `taranga_website_1` | Approved template sent to the lead on a brochure / price-sheet enquiry. |
@@ -45,12 +45,15 @@ Static Next.js export (`output: 'export'` → `out/`). Hosted on **Cloudflare Pa
 > ad, organic, WhatsApp, direct, portal…) as a first-touch and writes a plain-English bucket
 > into the lead's **`subSource`** (e.g. `Google Ads`, `Organic Search`), with the specific
 > site/campaign in the CRM note. No env var needed — it's client-side. The Google Sheet backup
-> (`SHEET_*` above) records the same, one row per lead, so a Clove-rejected lead is recoverable.
+> (`SHEET_*` above) records the same, one row per lead, so a lead the CRM didn't take is recoverable.
 
 > The `functions/` directory at the repo root is bundled automatically by Pages (Functions are read
-> from the project root, not from `out/`). After changing `CLOVE_API_KEY`, redeploy and submit a test
-> lead — confirm it lands in Clove and that **no** API key appears in the browser Network tab or page
-> source.
+> from the project root, not from `out/`). After changing `MAKUTA_CRM_WEBHOOK_SECRET`, redeploy and
+> submit a test lead — confirm it lands in the CRM (Admin → Integration log) and that **no** secret
+> appears in the browser Network tab or page source.
+>
+> Clove is no longer used (Dec 2026): `CLOVE_API_KEY` / `CLOVE_LEAD_ENDPOINT` are not read any more
+> and can be deleted from the Pages project.
 
 ## Changing the canonical host
 Everything derives from one constant. To move hosts, set `SITE_URL` in `lib/site.js`, then redeploy
@@ -79,7 +82,7 @@ Verification methods available, in order of durability:
 - [ ] All pages load over HTTPS on `www.makutataranga.com`
 - [ ] Old `.html` URLs 301 to clean URLs (spot-check `/about.html` → `/about/`)
 - [ ] Apex still 301s to `www`
-- [ ] Lead form → lead appears in Clove CRM (test submission)
+- [ ] Lead form → lead appears in the Makuta CRM (test submission; Admin → Integration log)
 - [ ] GA4 Realtime shows the visit; Meta Pixel Helper shows PageView + Lead
 - [ ] Security headers present (check response headers / securityheaders.com)
 

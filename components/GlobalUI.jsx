@@ -156,8 +156,8 @@ export default function GlobalUI() {
       sendWhatsAppTemplate(mode, n, intlDigits);
       trackWhatsApp();
     }
-    // Show the thank-you immediately — the lead POST runs in the background. The Clove
-    // upstream can take a few seconds, so there's no reason to make the visitor wait on
+    // Show the thank-you immediately — the lead POST runs in the background. The CRM
+    // delivery can take a few seconds, so there's no reason to make the visitor wait on
     // it before confirming their enquiry landed. That makes generate_lead optimistic:
     // lead_send_failed (with failure_reason) is what reconciles it.
     trackLead('modal', ctaCtx.current);
@@ -165,7 +165,7 @@ export default function GlobalUI() {
     sendLead(
       leadPayload(src, n, '+' + intlDigits, em, extra),
       null,
-      // mail:false — the visitor is handed to WhatsApp anyway, so a Clove hiccup
+      // mail:false — the visitor is handed to WhatsApp anyway, so a CRM hiccup
       // shouldn't also pop open their Mail app. The failure is reported to GA4 instead.
       { mail: false, cta: ctaCtx.current }
     );

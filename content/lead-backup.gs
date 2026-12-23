@@ -1,8 +1,8 @@
 /**
  * Makuta Taranga — lead backup sheet (Google Apps Script)
  * ---------------------------------------------------------------------------
- * Appends one row per website lead, so Clove is no longer the ONLY copy of an
- * enquiry. Rows are written whether or not Clove accepted the lead — a lead the
+ * Appends one row per website lead, so the Makuta CRM is not the ONLY copy of an
+ * enquiry. Rows are written whether or not the CRM accepted the lead — a lead the
  * CRM rejected is exactly the one you most need to recover, so the "Delivered
  * to CRM" column records the outcome instead of the row being skipped.
  *

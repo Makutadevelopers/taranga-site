@@ -42,5 +42,5 @@ modal. Both currently use the same approved template, `taranga_website_1` (appro
 
 ## Sales alerts
 
-The site does **not** send a WhatsApp alert to the sales team. Leads are captured in Clove
-via `/api/lead`; that is the only notification path.
+The site does **not** send a WhatsApp alert to the sales team. Leads go to the Makuta CRM
+via `/api/lead`, which notifies the pre-sales team; that is the only notification path.
